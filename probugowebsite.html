@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probugo360 | Technology, Property &amp; Commercial Services</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --navy-light: #1e293b;
+      --accent: #c8a24a;
+      --accent-hover: #b38e3a;
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --whatsapp: #15803d;
+      --whatsapp-hover: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Navbar (Flexbox) */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.97);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--navy);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 96px 0 88px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-panel {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .hero-panel h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .panel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .panel-list li {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    .panel-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-surface {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--navy);
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Trust Strip (CSS Grid) */
+    .trust-strip {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .trust-item span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Divisions Grid (CSS Grid) */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card-index {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-hover);
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--navy);
+      border-bottom: 2px solid var(--accent);
+      align-self: flex-start;
+      padding-bottom: 2px;
+    }
+
+    /* About Split Layout */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      list-style: none;
+    }
+
+    .about-list li {
+      padding: 18px 20px;
+      background-color: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .about-list strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .about-list span {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Contact Banner */
+    .cta-banner {
+      background-color: var(--navy);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .cta-banner h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      color: #cbd5e1;
+      max-width: 560px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #090e1a;
+      color: #94a3b8;
+      padding: 48px 0 32px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    footer h4 {
+      color: #ffffff;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .divisions-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 36px 28px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background-color: var(--navy);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px;
+        gap: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">PROBUGO<span>360</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle Menu">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#divisions">Divisions</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20would%20like%20to%20make%20a%20business%20inquiry." target="_blank" rel="noopener" class="btn btn-accent">WhatsApp Desk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Aba, Abia State &bull; Multi-Service Enterprise</span>
+          <h1>Integrated Solutions in Technology, Power, Property &amp; Communications.</h1>
+          <p>Probugo360 connects individuals and businesses with reliable consumer technology, solar power hardware, real estate services, and custom commercial branding—delivered with precision and accountability.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20want%20to%20discuss%20a%20product%20or%20service." target="_blank" rel="noopener" class="btn btn-whatsapp">Chat on WhatsApp</a>
+            <a href="#divisions" class="btn btn-outline">Explore Divisions</a>
+          </div>
+        </div>
+        <aside class="hero-panel">
+          <h3>Core Focus Areas</h3>
+          <ul class="panel-list">
+            <li>01 &mdash; Technology, Gadgets &amp; Power Banks</li>
+            <li>02 &mdash; Solar Lighting &amp; Lithium Energy Storage</li>
+            <li>03 &mdash; Real Estate &amp; Property Solutions</li>
+            <li>04 &mdash; Commercial Branding, Printing &amp; Packaging</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <strong>4 Core Units</strong>
+          <span>Tech, Energy, Property &amp; Branding</span>
+        </div>
+        <div class="trust-item">
+          <strong>Verified Specs</strong>
+          <span>Clear Ratings &amp; Honest Pricing</span>
+        </div>
+        <div class="trust-item">
+          <strong>Direct Support</strong>
+          <span>Fast WhatsApp Consultation</span>
+        </div>
+        <div class="trust-item">
+          <strong>Aba HQ</strong>
+          <span>Serving Local &amp; Regional Clients</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="divisions" class="section-surface">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Our Divisions</span>
+          <h2>Structured Services Built for Real-World Needs</h2>
+          <p>Every unit under Probugo360 operates with clear specifications, transparent quotes, and direct client communication.</p>
+        </div>
+
+        <div class="divisions-grid">
+          <article class="card">
+            <div>
+              <span class="card-index">Division 01</span>
+              <h3>Technology &amp; Gadgets</h3>
+              <p>Curated consumer electronics including high-capacity power banks, wireless audio devices, and dependable everyday tech hardware sourced for durability and performance.</p>
+            </div>
+            <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20am%20inquiring%20about%20Technology%20and%20Gadgets." target="_blank" rel="noopener" class="card-link">Request Availability &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-index">Division 02</span>
+              <h3>Solar &amp; Power Equipment</h3>
+              <p>Energy-efficient solar floodlights, backup storage systems, and lithium battery solutions sized carefully to match household and commercial power demands.</p>
+            </div>
+            <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20am%20inquiring%20about%20Solar%20and%20Power%20Equipment." target="_blank" rel="noopener" class="card-link">Request a Quote &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-index">Division 03</span>
+              <h3>Real Estate &amp; Property</h3>
+              <p>Practical assistance across personal and commercial property sourcing, acquisition inquiries, and structured property advisory in Abia State and beyond.</p>
+            </div>
+            <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20am%20inquiring%20about%20Real%20Estate%20and%20Property." target="_blank" rel="noopener" class="card-link">Schedule a Call &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="card-index">Division 04</span>
+              <h3>Branding, Printing &amp; Communications</h3>
+              <p>Clean, bold visual identity execution including product bottle label stickers, custom vests, jotters, frames, and commercial print materials.</p>
+            </div>
+            <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20am%20inquiring%20about%20Branding%20and%20Printing." target="_blank" rel="noopener" class="card-link">Start a Project &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">Why Probugo360</span>
+          <h2 style="font-size: 2rem; color: var(--navy); margin-bottom: 16px;">Built on Clarity, Verification &amp; Dependable Delivery</h2>
+          <p style="color: var(--muted); margin-bottom: 20px;">Whether supplying hardware, executing print branding, or handling property inquiries, Probugo360 emphasizes accurate specifications and straightforward agreements before any commitment is made.</p>
+          <p style="color: var(--muted);">Direct access via WhatsApp ensures fast answers, transparent quotes, and clear order tracking from first message to completion.</p>
+        </div>
+
+        <ul class="about-list">
+          <li>
+            <strong>Transparent Specifications</strong>
+            <span>Wattage, capacity, dimensions, and pricing are verified and stated upfront.</span>
+          </li>
+          <li>
+            <strong>Single Point of Contact</strong>
+            <span>Coordinate tech orders, solar setups, branding, or property inquiries from one desk.</span>
+          </li>
+          <li>
+            <strong>Direct WhatsApp Desk</strong>
+            <span>Message +234 906 575 9104 directly for quotes, stock checks, and project briefs.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section-surface">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Work with Probugo360?</h2>
+            <p>Send a direct message on WhatsApp with your product inquiry, project specifications, or property request for a prompt response.</p>
+          </div>
+          <a href="https://wa.me/2349065759104?text=Hello%20Probugo360%2C%20I%20would%20like%20to%20start%20an%20inquiry." target="_blank" rel="noopener" class="btn btn-whatsapp">Message +234 906 575 9104</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">PROBUGO<span>360</span></div>
+          <p>Services, communication, technology, gadgets, branding, and real estate property solutions headquartered in Aba, Abia State.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#divisions">Divisions</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>Aba, Abia State, Nigeria</li>
+            <li><a href="https://wa.me/2349065759104" target="_blank" rel="noopener">WhatsApp: +234 906 575 9104</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Probugo360. All rights reserved.</span>
+        <span>Built with HTML, CSS Flexbox &amp; Grid</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+  </script>
+</body>
+</html>
